@@ -1,0 +1,32 @@
+{
+  "repositories": [
+    {
+      "name": "account-test-lab",
+      "ado_name": "account-test-lab",
+      "github_name": "account-test-lab",
+      "description": "Account test lab repository migrated from Azure DevOps",
+      "visibility": "private",
+      "tech_stack": "mixed",
+      "topics": ["testing", "lab", "migrated-from-ado"]
+    },
+    {
+      "name": "DevSecOps",
+      "ado_name": "DevSecOps",
+      "github_name": "devsecops-main",
+      "description": "Main DevSecOps repository migrated from Azure DevOps",
+      "visibility": "private",
+      "tech_stack": "mixed",
+      "topics": ["devsecops", "security", "automation", "migrated-from-ado"]
+    }
+  ],
+  "migration_options": {
+    "preserve_history": true,
+    "preserve_branches": true,
+    "preserve_tags": true,
+    "validate_after_migration": true,
+    "create_branch_protection": true,
+    "enable_issues": true,
+    "enable_projects": true,
+    "enable_wiki": false
+  }
+}

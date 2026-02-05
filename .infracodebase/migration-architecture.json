@@ -1,0 +1,227 @@
+{
+  "name": "Repository Migration Platform Architecture",
+  "nodes": [
+    {
+      "id": "ado-org",
+      "label": "Azure DevOps",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/deployment/devops-starter.png",
+      "type": "container",
+      "x": 410,
+      "y": -181,
+      "width": 700,
+      "height": 810
+    },
+    {
+      "id": "ado-project",
+      "label": "DevSecOps Project",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/deployment/repository.png",
+      "type": "container",
+      "x": 90,
+      "y": 90,
+      "width": 520,
+      "height": 630,
+      "parentId": "ado-org"
+    },
+    {
+      "id": "repo1",
+      "label": "Repository",
+      "subtitle": "Java Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "ado-project"
+    },
+    {
+      "id": "repo2",
+      "label": "Repository",
+      "subtitle": "Python Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "ado-project"
+    },
+    {
+      "id": "repo3",
+      "label": "Repository",
+      "subtitle": "Node.js Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 90,
+      "y": 390,
+      "parentId": "ado-project"
+    },
+    {
+      "id": "platform",
+      "label": "Migration Platform",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/automation.png",
+      "type": "container",
+      "x": 490,
+      "y": 960,
+      "width": 520,
+      "height": 630
+    },
+    {
+      "id": "orchestrator",
+      "label": "Migration Orchestrator",
+      "subtitle": "Python + MCPs",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/devtools/codepipeline.png",
+      "x": 210,
+      "y": 90,
+      "parentId": "platform"
+    },
+    {
+      "id": "terraform",
+      "label": "Terraform",
+      "subtitle": "GitHub Provider",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/iac/terraform.png",
+      "x": 90,
+      "y": 390,
+      "parentId": "platform"
+    },
+    {
+      "id": "validation",
+      "label": "Validation Engine",
+      "subtitle": "History + Tags",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/elastic/elasticsearch/monitoring.png",
+      "x": 310,
+      "y": 390,
+      "parentId": "platform"
+    },
+    {
+      "id": "security",
+      "label": "Security Layer",
+      "x": 1778,
+      "y": 960,
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault.png",
+      "type": "container",
+      "width": 520,
+      "height": 630
+    },
+    {
+      "id": "ado-creds",
+      "label": "ADO PAT",
+      "subtitle": "Azure DevOps",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault-secret.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "security"
+    },
+    {
+      "id": "gh-creds",
+      "label": "GitHub Token",
+      "subtitle": "Classic/Fine-grained",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/secrets-manager.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "security"
+    },
+    {
+      "id": "audit-logs",
+      "label": "Audit Logs",
+      "subtitle": "Migration Tracking",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/elastic/observability/logs.png",
+      "x": 246,
+      "y": 390,
+      "parentId": "security"
+    },
+    {
+      "id": "github-org",
+      "label": "GitHub Organization",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/github.png",
+      "type": "container",
+      "x": 490,
+      "y": 2054,
+      "width": 520,
+      "height": 630
+    },
+    {
+      "id": "gh-repo1",
+      "label": "Repository",
+      "subtitle": "Java Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "github-org"
+    },
+    {
+      "id": "gh-repo2",
+      "label": "Repository",
+      "subtitle": "Python Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "github-org"
+    },
+    {
+      "id": "gh-repo3",
+      "label": "Repository",
+      "subtitle": "Node.js Stack",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/onprem/vcs/git.png",
+      "x": 90,
+      "y": 390,
+      "parentId": "github-org"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "ado-project",
+      "target": "orchestrator",
+      "label": "reads repos"
+    },
+    {
+      "id": "e2",
+      "source": "orchestrator",
+      "target": "terraform",
+      "label": "provisions"
+    },
+    {
+      "id": "e3",
+      "source": "orchestrator",
+      "target": "validation",
+      "label": "verifies"
+    },
+    {
+      "id": "e4",
+      "source": "terraform",
+      "target": "github-org",
+      "label": "creates repos"
+    },
+    {
+      "id": "e5",
+      "source": "ado-creds",
+      "target": "orchestrator",
+      "label": "authenticates"
+    },
+    {
+      "id": "e6",
+      "source": "gh-creds",
+      "target": "orchestrator",
+      "label": "authenticates"
+    },
+    {
+      "id": "e7",
+      "source": "orchestrator",
+      "target": "audit-logs",
+      "label": "logs activity"
+    },
+    {
+      "id": "e8",
+      "source": "validation",
+      "target": "github-org",
+      "label": "validates migration",
+      "style": "dashed"
+    }
+  ],
+  "legend": {
+    "edges": [
+      {
+        "label": "Direct Action",
+        "style": "solid"
+      },
+      {
+        "label": "Validation/Verification",
+        "style": "dashed"
+      }
+    ]
+  }
+}

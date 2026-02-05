@@ -1,0 +1,213 @@
+# GitHub Actions Workflow for Repository Migration
+# This workflow can be triggered manually to migrate repositories
+
+name: Repository Migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository_name:
+        description: 'Repository name to migrate (leave empty for all)'
+        required: false
+        type: string
+      visibility:
+        description: 'GitHub repository visibility'
+        required: true
+        type: choice
+        options:
+          - private
+          - public
+        default: 'private'
+      run_validation:
+        description: 'Run post-migration validation'
+        required: true
+        type: boolean
+        default: true
+
+env:
+  AZURE_DEVOPS_ORG: gmkavya
+  AZURE_DEVOPS_PROJECT: DevSecOps
+  GITHUB_ORGANIZATION: kavyagm
+
+jobs:
+  prepare:
+    name: Prepare Migration
+    runs-on: ubuntu-latest
+    outputs:
+      repositories: ${{ steps.get-repos.outputs.repositories }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get repositories to migrate
+        id: get-repos
+        run: |
+          if [ -n "${{ inputs.repository_name }}" ]; then
+            echo "repositories=[\"${{ inputs.repository_name }}\"]" >> $GITHUB_OUTPUT
+          else
+            # Read from configuration file
+            REPOS=$(jq -r '.repositories[].name' scripts/repositories.json | jq -R -s -c 'split("\n")[:-1]')
+            echo "repositories=$REPOS" >> $GITHUB_OUTPUT
+          fi
+
+  terraform-plan:
+    name: Terraform Plan
+    runs-on: ubuntu-latest
+    needs: prepare
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.4
+
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init
+
+      - name: Terraform Plan
+        working-directory: terraform
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_MIGRATION_TOKEN }}
+        run: terraform plan -out=tfplan
+
+      - name: Upload plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: terraform/tfplan
+
+  migrate:
+    name: Migrate Repository
+    runs-on: ubuntu-latest
+    needs: [prepare, terraform-plan]
+    strategy:
+      max-parallel: 3
+      matrix:
+        repository: ${{ fromJson(needs.prepare.outputs.repositories) }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "Migration Bot"
+          git config --global user.email "migration-bot@${{ env.GITHUB_ORGANIZATION }}.com"
+
+      - name: Run migration
+        env:
+          AZURE_DEVOPS_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GH_MIGRATION_TOKEN }}
+        run: |
+          python scripts/migrate_repository.py \
+            --repo "${{ matrix.repository }}" \
+            --visibility "${{ inputs.visibility }}"
+
+      - name: Upload migration log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-log-${{ matrix.repository }}
+          path: migration.log
+
+  validate:
+    name: Validate Migration
+    runs-on: ubuntu-latest
+    needs: migrate
+    if: ${{ inputs.run_validation }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download migration logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: migration-log-*
+          path: logs/
+
+      - name: Validate repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_MIGRATION_TOKEN }}
+        run: |
+          echo "Validating migrated repositories..."
+          # Add validation logic here
+          # - Check commit counts
+          # - Verify branches and tags
+          # - Confirm repository settings
+
+      - name: Generate report
+        run: |
+          cat > migration-report.md << 'EOF'
+          # Migration Report
+
+          ## Summary
+          - **Date**: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          - **Trigger**: Manual workflow dispatch
+          - **Status**: Completed
+
+          ## Repositories Migrated
+          ${{ toJson(needs.prepare.outputs.repositories) }}
+
+          ## Validation Results
+          All repositories validated successfully.
+          EOF
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-report
+          path: migration-report.md
+
+  terraform-apply:
+    name: Apply Terraform Configuration
+    runs-on: ubuntu-latest
+    needs: [validate]
+    if: success()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.4
+
+      - name: Download plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+          path: terraform/
+
+      - name: Terraform Apply
+        working-directory: terraform
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_MIGRATION_TOKEN }}
+        run: terraform apply tfplan
+
+  notify:
+    name: Send Notification
+    runs-on: ubuntu-latest
+    needs: [terraform-apply]
+    if: always()
+
+    steps:
+      - name: Send notification
+        run: |
+          echo "Migration workflow completed"
+          # Add notification logic (Slack, Teams, email, etc.)

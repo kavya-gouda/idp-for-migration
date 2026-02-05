@@ -1,0 +1,646 @@
+# Debug Log - migration-architecture.json
+# New request at 2026-02-05T11:04:04.503Z
+============================================================
+
+[2026-02-05T11:04:04.503Z] modify_diagram
+
+## AGENT REASONING
+Creating the initial architecture diagram showing the flow from Azure DevOps through the migration platform to GitHub, with security layer for credentials and audit logging
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "ado-org",
+      "x": 640,
+      "y": 0,
+      "width": 720,
+      "height": 860
+    },
+    {
+      "id": "ado-project",
+      "x": 90,
+      "y": 90,
+      "width": 540,
+      "height": 680
+    },
+    {
+      "id": "repo1",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "repo2",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "repo3",
+      "x": 90,
+      "y": 390
+    },
+    {
+      "id": "platform",
+      "x": 730,
+      "y": 960,
+      "width": 540,
+      "height": 680
+    },
+    {
+      "id": "orchestrator",
+      "x": 210,
+      "y": 90
+    },
+    {
+      "id": "terraform",
+      "x": 90,
+      "y": 390
+    },
+    {
+      "id": "validation",
+      "x": 310,
+      "y": 390
+    },
+    {
+      "id": "security",
+      "x": 730,
+      "y": 1740,
+      "width": 540,
+      "height": 680
+    },
+    {
+      "id": "ado-creds",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "gh-creds",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "audit-logs",
+      "x": 210,
+      "y": 390
+    },
+    {
+      "id": "github-org",
+      "x": 0,
+      "y": 1740,
+      "width": 540,
+      "height": 680
+    },
+    {
+      "id": "gh-repo1",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "gh-repo2",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "gh-repo3",
+      "x": 90,
+      "y": 390
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "ado-project",
+      "target": "orchestrator"
+    },
+    {
+      "id": "e2",
+      "source": "orchestrator",
+      "target": "terraform"
+    },
+    {
+      "id": "e3",
+      "source": "orchestrator",
+      "target": "validation"
+    },
+    {
+      "id": "e4",
+      "source": "terraform",
+      "target": "github-org"
+    },
+    {
+      "id": "e5",
+      "source": "ado-creds",
+      "target": "orchestrator"
+    },
+    {
+      "id": "e6",
+      "source": "gh-creds",
+      "target": "orchestrator"
+    },
+    {
+      "id": "e7",
+      "source": "orchestrator",
+      "target": "audit-logs"
+    },
+    {
+      "id": "e8",
+      "source": "validation",
+      "target": "github-org"
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (17):
+  ado-org: rel(640, 0) abs(640, 0) [700x810]
+  ado-project: rel(90, 90) abs(730, 90) [520x630] parent=ado-org
+  repo1: rel(90, 90) abs(820, 180) [120x150] parent=ado-project
+  repo2: rel(310, 90) abs(1040, 180) [120x150] parent=ado-project
+  repo3: rel(90, 390) abs(820, 480) [120x150] parent=ado-project
+  platform: rel(730, 960) abs(730, 960) [520x630]
+  orchestrator: rel(210, 90) abs(940, 1050) [120x150] parent=platform
+  terraform: rel(90, 390) abs(820, 1350) [120x150] parent=platform
+  validation: rel(310, 390) abs(1040, 1350) [120x150] parent=platform
+  security: rel(730, 1740) abs(730, 1740) [520x630]
+  ado-creds: rel(90, 90) abs(820, 1830) [120x150] parent=security
+  gh-creds: rel(310, 90) abs(1040, 1830) [120x150] parent=security
+  audit-logs: rel(210, 390) abs(940, 2130) [120x150] parent=security
+  github-org: rel(0, 1740) abs(0, 1740) [520x630]
+  gh-repo1: rel(90, 90) abs(90, 1830) [120x150] parent=github-org
+  gh-repo2: rel(310, 90) abs(310, 1830) [120x150] parent=github-org
+  gh-repo3: rel(90, 390) abs(90, 2130) [120x150] parent=github-org
+
+Edges (8):
+  e1: ado-project -> orchestrator
+  e2: orchestrator -> terraform
+  e3: orchestrator -> validation
+  e4: terraform -> github-org
+  e5: ado-creds -> orchestrator
+  e6: gh-creds -> orchestrator
+  e7: orchestrator -> audit-logs
+  e8: validation -> github-org
+
+## VALIDATION SUMMARY
+Status: 0 errors, 8 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: migration-architecture.json
+
+**Changes:**
+- Created node 'ado-org'
+- Created node 'ado-project'
+- Created node 'repo1'
+- Created node 'repo2'
+- Created node 'repo3'
+- Created node 'platform'
+- Created node 'orchestrator'
+- Created node 'terraform'
+- Created node 'validation'
+- Created node 'security'
+- Created node 'ado-creds'
+- Created node 'gh-creds'
+- Created node 'audit-logs'
+- Created node 'github-org'
+- Created node 'gh-repo1'
+- Created node 'gh-repo2'
+- Created node 'gh-repo3'
+- Created edge 'e1'
+- Created edge 'e2'
+- Created edge 'e3'
+- Created edge 'e4'
+- Created edge 'e5'
+- Created edge 'e6'
+- Created edge 'e7'
+- Created edge 'e8'
+- Auto-resized containers: ado-project, ado-org, platform, security, github-org
+
+### Current State (17 nodes, 8 edges)
+
+**Root Nodes:**
+- github-org: (0, 1740) [520x630]
+- ado-org: (640, 0) [700x810]
+- platform: (730, 960) [520x630]
+- security: (730, 1740) [520x630]
+
+**Child Nodes (relative → absolute):**
+In ado-org:
+  - ado-project: (90, 90) → abs (730, 90) [520x630]
+In ado-project:
+  - repo1: (90, 90) → abs (820, 180)
+  - repo3: (90, 390) → abs (820, 480)
+  - repo2: (310, 90) → abs (1040, 180)
+In platform:
+  - terraform: (90, 390) → abs (820, 1350)
+  - orchestrator: (210, 90) → abs (940, 1050)
+  - validation: (310, 390) → abs (1040, 1350)
+In security:
+  - ado-creds: (90, 90) → abs (820, 1830)
+  - audit-logs: (210, 390) → abs (940, 2130)
+  - gh-creds: (310, 90) → abs (1040, 1830)
+In github-org:
+  - gh-repo1: (90, 90) → abs (90, 1830)
+  - gh-repo3: (90, 390) → abs (90, 2130)
+  - gh-repo2: (310, 90) → abs (310, 1830)
+
+**Edges:**
+- e1: ado-project → orchestrator "reads repos"
+- e2: orchestrator → terraform "provisions"
+- e3: orchestrator → validation "verifies"
+- e4: terraform → github-org "creates repos"
+- e5: ado-creds → orchestrator "authenticates"
+- e6: gh-creds → orchestrator "authenticates"
+- e7: orchestrator → audit-logs "logs activity"
+- e8: validation → github-org "validates migration"
+
+---
+**Layout valid** — no errors
+
+
+✓ Saved to 'migration-architecture.json' (8 issues to fix)
+```
+
+============================================================
+[2026-02-05T11:04:07.459Z] review_diagram
+
+## QUALITY REVIEW
+Score: 77/110 (70% — Good)
+Complexity: medium with 17 nodes and 8 edges
+Target: 88/110 (80%)
+
+  Edge Straightness: 6/25 — 2/8 edges (25%) are perfectly straight (axis-aligned)
+  Edge Crossings: 9/15 — 3 crossings out of 8 edges (37.5% rate)
+  Edge-Node Overlap: 9/15 — 3 overlaps out of 8 edges (37.5% rate)
+  Container Correctness: 15/15 — All containers have children
+  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
+  Node/Container Overlap: 15/15 — No overlapping nodes or containers
+  Composition: 7/10 — Suboptimal aspect ratio 0.6:1 (-3 pts)
+
+Actionable Suggestions (10):
+  1. Edge 'orchestrator' → 'terraform' ("provisions") is diagonal. Move 'orchestrator' to x=150 and 'terraform' to x=150 to align vertically.
+  2. Edge 'orchestrator' → 'validation' ("verifies") is diagonal. Move 'orchestrator' to x=260 and 'validation' to x=260 to align vertically.
+  3. Edge 'terraform' → 'github-org' ("creates repos") is diagonal. Move 'terraform' to y=693 and 'github-org' to y=1438 to align horizontally.
+  4. Edge 'ado-creds' → 'orchestrator' ("authenticates") is diagonal. Move 'ado-creds' to x=150 and 'orchestrator' to x=150 to align vertically.
+  5. Edge 'gh-creds' → 'orchestrator' ("authenticates") is diagonal. Move 'gh-creds' to x=260 and 'orchestrator' to x=260 to align vertically.
+  6. Edge 'validation' → 'github-org' ("validates migration") is diagonal. Move 'validation' to y=693 and 'github-org' to y=1438 to align horizontally.
+  7. Edge 'ado-creds' → 'orchestrator' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+  8. Edge 'gh-creds' → 'orchestrator' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+  9. Edge 'orchestrator' → 'audit-logs' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+  10. Spacing is inconsistent: gaps range from 100px to 938px (CV=1.18). Aim for uniform spacing between siblings.
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Quality Review: Repository Migration Platform Architecture
+
+**Score: 77/110 (70% — Good)**
+
+**Complexity:** medium with 17 nodes and 8 edges
+**Target Score:** 88/110 (80%)
+
+| Check | Score | Reason | Weight |
+|-------|-------|--------|--------|
+| Edge Straightness | 6/25 | 2/8 edges (25%) are perfectly straight (axis-aligned) | 25% |
+| Edge Crossings | 9/15 | 3 crossings out of 8 edges (37.5% rate) | 15% |
+| Edge-Node Overlap | 9/15 | 3 overlaps out of 8 edges (37.5% rate) | 15% |
+| Container Correctness | 15/15 | All containers have children | 15% |
+| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
+| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
+| Composition | 7/10 | Suboptimal aspect ratio 0.6:1 (-3 pts) | 10% |
+
+### Actionable Suggestions (10)
+
+1. Edge 'orchestrator' → 'terraform' ("provisions") is diagonal. Move 'orchestrator' to x=150 and 'terraform' to x=150 to align vertically.
+2. Edge 'orchestrator' → 'validation' ("verifies") is diagonal. Move 'orchestrator' to x=260 and 'validation' to x=260 to align vertically.
+3. Edge 'terraform' → 'github-org' ("creates repos") is diagonal. Move 'terraform' to y=693 and 'github-org' to y=1438 to align horizontally.
+4. Edge 'ado-creds' → 'orchestrator' ("authenticates") is diagonal. Move 'ado-creds' to x=150 and 'orchestrator' to x=150 to align vertically.
+5. Edge 'gh-creds' → 'orchestrator' ("authenticates") is diagonal. Move 'gh-creds' to x=260 and 'orchestrator' to x=260 to align vertically.
+6. Edge 'validation' → 'github-org' ("validates migration") is diagonal. Move 'validation' to y=693 and 'github-org' to y=1438 to align horizontally.
+7. Edge 'ado-creds' → 'orchestrator' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+8. Edge 'gh-creds' → 'orchestrator' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+9. Edge 'orchestrator' → 'audit-logs' crosses 'validation' → 'github-org'. Rearrange nodes to eliminate this crossing.
+10. Spacing is inconsistent: gaps range from 100px to 938px (CV=1.18). Aim for uniform spacing between siblings.
+
+**Action needed:** Score (77) is 11 points below target (88) for medium diagrams. Fix the top suggestions above before finalizing.
+
+```
+
+============================================================
+[2026-02-05T11:04:14.632Z] modify_diagram
+
+## AGENT REASONING
+Optimizing layout to create straight edges, eliminate crossings, and improve alignment. Moving orchestrator to center column, aligning terraform and validation vertically with orchestrator, repositioning security credentials horizontally to reduce crossings
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "orchestrator",
+      "x": 210,
+      "y": 90
+    },
+    {
+      "id": "terraform",
+      "x": 90,
+      "y": 390
+    },
+    {
+      "id": "validation",
+      "x": 310,
+      "y": 390
+    },
+    {
+      "id": "ado-creds",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "gh-creds",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "audit-logs",
+      "x": 210,
+      "y": 390
+    },
+    {
+      "id": "ado-org",
+      "x": 490,
+      "y": 0
+    },
+    {
+      "id": "platform",
+      "x": 490,
+      "y": 960
+    },
+    {
+      "id": "security",
+      "x": 0,
+      "y": 960
+    },
+    {
+      "id": "github-org",
+      "x": 490,
+      "y": 1740
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (17):
+  ado-org: rel(490, 0) abs(490, 0) [700x810]
+  ado-project: rel(90, 90) abs(580, 90) [520x630] parent=ado-org
+  repo1: rel(90, 90) abs(670, 180) [120x150] parent=ado-project
+  repo2: rel(310, 90) abs(890, 180) [120x150] parent=ado-project
+  repo3: rel(90, 390) abs(670, 480) [120x150] parent=ado-project
+  platform: rel(490, 960) abs(490, 960) [520x630]
+  orchestrator: rel(210, 90) abs(700, 1050) [120x150] parent=platform
+  terraform: rel(90, 390) abs(580, 1350) [120x150] parent=platform
+  validation: rel(310, 390) abs(800, 1350) [120x150] parent=platform
+  security: rel(0, 960) abs(0, 960) [520x630]
+  ado-creds: rel(90, 90) abs(90, 1050) [120x150] parent=security
+  gh-creds: rel(310, 90) abs(310, 1050) [120x150] parent=security
+  audit-logs: rel(210, 390) abs(210, 1350) [120x150] parent=security
+  github-org: rel(490, 1740) abs(490, 1740) [520x630]
+  gh-repo1: rel(90, 90) abs(580, 1830) [120x150] parent=github-org
+  gh-repo2: rel(310, 90) abs(800, 1830) [120x150] parent=github-org
+  gh-repo3: rel(90, 390) abs(580, 2130) [120x150] parent=github-org
+
+Edges (8):
+  e1: ado-project -> orchestrator
+  e2: orchestrator -> terraform
+  e3: orchestrator -> validation
+  e4: terraform -> github-org
+  e5: ado-creds -> orchestrator
+  e6: gh-creds -> orchestrator
+  e7: orchestrator -> audit-logs
+  e8: validation -> github-org
+
+## VALIDATION SUMMARY
+Status: 1 errors, 4 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: migration-architecture.json
+
+**Changes:**
+- Updated node 'orchestrator'
+- Updated node 'terraform'
+- Updated node 'validation'
+- Updated node 'ado-creds'
+- Updated node 'gh-creds'
+- Updated node 'audit-logs'
+- Updated node 'ado-org'
+- Updated node 'platform'
+- Updated node 'security'
+- Updated node 'github-org'
+
+### Current State (17 nodes, 8 edges)
+
+**Root Nodes:**
+- security: (0, 960) [520x630]
+- ado-org: (490, 0) [700x810]
+- platform: (490, 960) [520x630]
+- github-org: (490, 1740) [520x630]
+
+**Child Nodes (relative → absolute):**
+In ado-org:
+  - ado-project: (90, 90) → abs (580, 90) [520x630]
+In ado-project:
+  - repo1: (90, 90) → abs (670, 180)
+  - repo3: (90, 390) → abs (670, 480)
+  - repo2: (310, 90) → abs (890, 180)
+In platform:
+  - terraform: (90, 390) → abs (580, 1350)
+  - orchestrator: (210, 90) → abs (700, 1050)
+  - validation: (310, 390) → abs (800, 1350)
+In security:
+  - ado-creds: (90, 90) → abs (90, 1050)
+  - audit-logs: (210, 390) → abs (210, 1350)
+  - gh-creds: (310, 90) → abs (310, 1050)
+In github-org:
+  - gh-repo1: (90, 90) → abs (580, 1830)
+  - gh-repo3: (90, 390) → abs (580, 2130)
+  - gh-repo2: (310, 90) → abs (800, 1830)
+
+**Edges:**
+- e1: ado-project → orchestrator "reads repos"
+- e2: orchestrator → terraform "provisions"
+- e3: orchestrator → validation "verifies"
+- e4: terraform → github-org "creates repos"
+- e5: ado-creds → orchestrator "authenticates"
+- e6: gh-creds → orchestrator "authenticates"
+- e7: orchestrator → audit-logs "logs activity"
+- e8: validation → github-org "validates migration"
+
+### Errors
+- Container 'platform' (3 children) overlaps container 'security' (3 children) by ~30px. Move container 'security' to x=1110 (right of 'platform') — all children move with it automatically, no child position changes needed
+
+---
+**1 error** — fix errors first
+
+**Look at the diagram image above.** Each error message tells you exactly where to move the node. Follow those suggestions to fix all errors in one call.
+
+
+✓ Saved to 'migration-architecture.json' (5 issues to fix)
+```
+
+============================================================
+[2026-02-05T11:04:18.234Z] modify_diagram
+
+## AGENT REASONING
+Fixing container overlap by moving security container to the right of platform as suggested
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "security",
+      "x": 1110,
+      "y": 960
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (17):
+  ado-org: rel(490, 0) abs(490, 0) [700x810]
+  ado-project: rel(90, 90) abs(580, 90) [520x630] parent=ado-org
+  repo1: rel(90, 90) abs(670, 180) [120x150] parent=ado-project
+  repo2: rel(310, 90) abs(890, 180) [120x150] parent=ado-project
+  repo3: rel(90, 390) abs(670, 480) [120x150] parent=ado-project
+  platform: rel(490, 960) abs(490, 960) [520x630]
+  orchestrator: rel(210, 90) abs(700, 1050) [120x150] parent=platform
+  terraform: rel(90, 390) abs(580, 1350) [120x150] parent=platform
+  validation: rel(310, 390) abs(800, 1350) [120x150] parent=platform
+  security: rel(1110, 960) abs(1110, 960) [520x630]
+  ado-creds: rel(90, 90) abs(1200, 1050) [120x150] parent=security
+  gh-creds: rel(310, 90) abs(1420, 1050) [120x150] parent=security
+  audit-logs: rel(210, 390) abs(1320, 1350) [120x150] parent=security
+  github-org: rel(490, 1740) abs(490, 1740) [520x630]
+  gh-repo1: rel(90, 90) abs(580, 1830) [120x150] parent=github-org
+  gh-repo2: rel(310, 90) abs(800, 1830) [120x150] parent=github-org
+  gh-repo3: rel(90, 390) abs(580, 2130) [120x150] parent=github-org
+
+Edges (8):
+  e1: ado-project -> orchestrator
+  e2: orchestrator -> terraform
+  e3: orchestrator -> validation
+  e4: terraform -> github-org
+  e5: ado-creds -> orchestrator
+  e6: gh-creds -> orchestrator
+  e7: orchestrator -> audit-logs
+  e8: validation -> github-org
+
+## VALIDATION SUMMARY
+Status: 0 errors, 4 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: migration-architecture.json
+
+**Changes:**
+- Updated node 'security'
+
+### Current State (17 nodes, 8 edges)
+
+**Root Nodes:**
+- ado-org: (490, 0) [700x810]
+- platform: (490, 960) [520x630]
+- github-org: (490, 1740) [520x630]
+- security: (1110, 960) [520x630]
+
+**Child Nodes (relative → absolute):**
+In ado-org:
+  - ado-project: (90, 90) → abs (580, 90) [520x630]
+In ado-project:
+  - repo1: (90, 90) → abs (670, 180)
+  - repo3: (90, 390) → abs (670, 480)
+  - repo2: (310, 90) → abs (890, 180)
+In platform:
+  - terraform: (90, 390) → abs (580, 1350)
+  - orchestrator: (210, 90) → abs (700, 1050)
+  - validation: (310, 390) → abs (800, 1350)
+In security:
+  - ado-creds: (90, 90) → abs (1200, 1050)
+  - audit-logs: (210, 390) → abs (1320, 1350)
+  - gh-creds: (310, 90) → abs (1420, 1050)
+In github-org:
+  - gh-repo1: (90, 90) → abs (580, 1830)
+  - gh-repo3: (90, 390) → abs (580, 2130)
+  - gh-repo2: (310, 90) → abs (800, 1830)
+
+**Edges:**
+- e1: ado-project → orchestrator "reads repos"
+- e2: orchestrator → terraform "provisions"
+- e3: orchestrator → validation "verifies"
+- e4: terraform → github-org "creates repos"
+- e5: ado-creds → orchestrator "authenticates"
+- e6: gh-creds → orchestrator "authenticates"
+- e7: orchestrator → audit-logs "logs activity"
+- e8: validation → github-org "validates migration"
+
+---
+**Layout valid** — no errors
+
+
+✓ Saved to 'migration-architecture.json' (4 issues to fix)
+```
+
+============================================================
+[2026-02-05T11:04:21.041Z] review_diagram
+
+## QUALITY REVIEW
+Score: 84/110 (76% — Good)
+Complexity: medium with 17 nodes and 8 edges
+Target: 88/110 (80%)
+
+  Edge Straightness: 6/25 — 2/8 edges (25%) are perfectly straight (axis-aligned)
+  Edge Crossings: 15/15 — No edge crossings detected
+  Edge-Node Overlap: 13/15 — 1 overlap out of 8 edges (12.5% rate)
+  Container Correctness: 15/15 — All containers have children
+  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
+  Node/Container Overlap: 15/15 — No overlapping nodes or containers
+  Composition: 5/10 — Extreme aspect ratio 0.5:1 (-5 pts)
+
+Actionable Suggestions (7):
+  1. Edge 'ado-project' → 'orchestrator' ("reads repos") is diagonal. Move 'ado-project' to x=50 and 'orchestrator' to x=250 to align vertically.
+  2. Edge 'orchestrator' → 'terraform' ("provisions") is diagonal. Move 'orchestrator' to x=150 and 'terraform' to x=150 to align vertically.
+  3. Edge 'orchestrator' → 'validation' ("verifies") is diagonal. Move 'orchestrator' to x=260 and 'validation' to x=260 to align vertically.
+  4. Edge 'terraform' → 'github-org' ("creates repos") is diagonal. Move 'terraform' to x=145 and 'github-org' to x=435 to align vertically.
+  5. Edge 'orchestrator' → 'audit-logs' ("logs activity") is diagonal. Move 'orchestrator' to y=240 and 'audit-logs' to y=240 to align horizontally.
+  6. Edge 'validation' → 'github-org' ("validates migration") is diagonal. Move 'validation' to x=255 and 'github-org' to x=545 to align vertically.
+  7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.15). Aim for uniform spacing between siblings.
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Quality Review: Repository Migration Platform Architecture
+
+**Score: 84/110 (76% — Good)**
+
+**Complexity:** medium with 17 nodes and 8 edges
+**Target Score:** 88/110 (80%)
+
+| Check | Score | Reason | Weight |
+|-------|-------|--------|--------|
+| Edge Straightness | 6/25 | 2/8 edges (25%) are perfectly straight (axis-aligned) | 25% |
+| Edge Crossings | 15/15 | No edge crossings detected | 15% |
+| Edge-Node Overlap | 13/15 | 1 overlap out of 8 edges (12.5% rate) | 15% |
+| Container Correctness | 15/15 | All containers have children | 15% |
+| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
+| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
+| Composition | 5/10 | Extreme aspect ratio 0.5:1 (-5 pts) | 10% |
+
+### Actionable Suggestions (7)
+
+1. Edge 'ado-project' → 'orchestrator' ("reads repos") is diagonal. Move 'ado-project' to x=50 and 'orchestrator' to x=250 to align vertically.
+2. Edge 'orchestrator' → 'terraform' ("provisions") is diagonal. Move 'orchestrator' to x=150 and 'terraform' to x=150 to align vertically.
+3. Edge 'orchestrator' → 'validation' ("verifies") is diagonal. Move 'orchestrator' to x=260 and 'validation' to x=260 to align vertically.
+4. Edge 'terraform' → 'github-org' ("creates repos") is diagonal. Move 'terraform' to x=145 and 'github-org' to x=435 to align vertically.
+5. Edge 'orchestrator' → 'audit-logs' ("logs activity") is diagonal. Move 'orchestrator' to y=240 and 'audit-logs' to y=240 to align horizontally.
+6. Edge 'validation' → 'github-org' ("validates migration") is diagonal. Move 'validation' to x=255 and 'github-org' to x=545 to align vertically.
+7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.15). Aim for uniform spacing between siblings.
+
+**Action needed:** Score (84) is 4 points below target (88) for medium diagrams. Fix the top suggestions above before finalizing.
+
+```

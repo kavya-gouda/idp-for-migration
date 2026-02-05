@@ -1,0 +1,69 @@
+# Example Terraform Variables for Repository Migration
+# Copy this file to terraform.tfvars and customize for your environment
+
+github_organization = "kavyagm"
+
+# Repository definitions - populated by migration orchestrator
+repositories = {
+  "java-app" = {
+    name        = "java-microservice"
+    description = "Java microservice migrated from Azure DevOps"
+    visibility  = "private"
+    topics      = ["java", "spring-boot", "microservice"]
+
+    branch_protection = {
+      required_approving_review_count = 1
+      required_checks                 = ["build", "test"]
+    }
+  }
+
+  "python-api" = {
+    name        = "python-api-service"
+    description = "Python API service migrated from Azure DevOps"
+    visibility  = "private"
+    topics      = ["python", "fastapi", "api"]
+
+    branch_protection = {
+      required_approving_review_count = 1
+      required_checks                 = ["lint", "test", "security-scan"]
+    }
+  }
+
+  "nodejs-frontend" = {
+    name        = "nodejs-frontend-app"
+    description = "Node.js frontend application migrated from Azure DevOps"
+    visibility  = "private"
+    topics      = ["nodejs", "react", "frontend"]
+
+    branch_protection = {
+      required_approving_review_count = 2
+      required_checks                 = ["build", "lint", "test"]
+    }
+  }
+}
+
+# Team definitions with repository access
+teams = {
+  "backend-team" = {
+    name         = "Backend Engineers"
+    description  = "Backend development team"
+    repositories = ["java-app", "python-api"]
+    permission   = "push"
+  }
+
+  "frontend-team" = {
+    name         = "Frontend Engineers"
+    description  = "Frontend development team"
+    repositories = ["nodejs-frontend"]
+    permission   = "push"
+  }
+
+  "platform-team" = {
+    name         = "Platform Team"
+    description  = "Platform and DevOps team"
+    repositories = ["java-app", "python-api", "nodejs-frontend"]
+    permission   = "admin"
+  }
+}
+
+enable_security_features = false
