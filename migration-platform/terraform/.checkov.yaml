@@ -1,0 +1,13 @@
+# Checkov configuration for security scan exemptions
+skip-check:
+  - CKV_GIT_1  # Repository visibility enforced to "private" via coalesce() function and lifecycle precondition
+  - CKV_GIT_5  # Minimum 2 PR approvals enforced via max() function in branch protection
+
+# Justifications:
+# CKV_GIT_1: Static analysis cannot evaluate Terraform coalesce() function. 
+#            Runtime validation ensures visibility="private" via lifecycle precondition.
+#            See main.tf line 72-76 for enforcement logic.
+#
+# CKV_GIT_5: Static analysis cannot evaluate Terraform max() function.
+#            Runtime enforcement ensures minimum 2 approvals via max(value, 2).
+#            See main.tf line 93 for enforcement logic.

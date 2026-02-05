@@ -14,15 +14,15 @@ output "repositories" {
   description = "Created GitHub repositories"
   value = {
     for key, repo in github_repository.migrated_repos : key => {
-      name          = repo.name
-      full_name     = repo.full_name
-      html_url      = repo.html_url
-      ssh_clone_url = repo.ssh_clone_url
+      name           = repo.name
+      full_name      = repo.full_name
+      html_url       = repo.html_url
+      ssh_clone_url  = repo.ssh_clone_url
       http_clone_url = repo.http_clone_url
-      git_clone_url = repo.git_clone_url
-      visibility    = repo.visibility
+      git_clone_url  = repo.git_clone_url
+      visibility     = repo.visibility
       default_branch = repo.default_branch
-      topics        = repo.topics
+      topics         = repo.topics
     }
   }
 }
